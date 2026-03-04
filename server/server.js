@@ -43,6 +43,9 @@ app.use(express.json({limit: "10mb"}));
 app.use(cors());
 
 //Routes setup
+app.get("/", (req, res) => {
+  res.send("Chat App Backend is running!");
+    });
 app.use("/api/status",(req,res)=>res.send("Server is live"));
 app.use("/api/auth",userRouter);
 app.use("/api/messages",messageRouter)
